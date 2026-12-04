@@ -1,109 +1,26 @@
 import "./style.css";
-
-const app = document.querySelector("#app");
-const state = { view: "studio", file: null, objectUrl: null };
-
-app.innerHTML = `
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Audio Intelligence home">
-        <span class="brand-mark">AI</span>
-        <span><strong>Audio Intelligence</strong><small>RdPayne6 · MUSICtools</small></span>
-      </a>
-      <span class="status"><i></i> Local workspace</span>
-    </header>
-    <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-view="studio">Studio</button>
-      <button class="tab" data-view="learn">Learn</button>
-    </nav>
-    <main>
-      <section id="studio-view" class="view">
-        <div class="intro">
-          <p class="eyebrow">MUSIC UNDERSTANDING WORKSPACE</p>
-          <h1>Turn sound into<br /><span>musical knowledge.</span></h1>
-          <p class="subhead">Import a song, inspect its musical structure, and prepare material you can edit and practice.</p>
-        </div>
-        <section class="panel import-panel">
-          <div class="panel-icon">♫</div>
-          <div class="panel-copy"><h2>Start with audio</h2><p>Choose an audio file to preview it locally. Analysis tools will be added in staged releases.</p></div>
-          <label class="primary-button" for="audio-file">Choose audio</label>
-          <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac" />
-          <p class="fineprint">The prototype previews your selected file in this browser. It does not upload it.</p>
-        </section>
-        <section id="audio-panel" class="panel audio-panel" hidden>
-          <div class="file-row"><span class="file-badge">♫</span><div><strong id="file-name">Audio file</strong><small id="file-size"></small></div></div>
-          <audio id="audio-player" controls></audio>
-          <button class="text-button" id="remove-audio">Remove audio</button>
-        </section>
-        <div class="section-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Analysis modules</h2></div><span class="coming">Foundation</span></div>
-        <div class="module-grid">
-          <article class="module-card"><span>♬</span><h3>Harmony</h3><p>Key, chords, progressions and alternatives.</p><small>Planned</small></article>
-          <article class="module-card"><span>⌁</span><h3>Pitch & notes</h3><p>Melodic events, pitch and note review.</p><small>Planned</small></article>
-          <article class="module-card"><span>▤</span><h3>Instruments</h3><p>Source separation and instrument-focused analysis.</p><small>Planned</small></article>
-          <article class="module-card"><span>♯</span><h3>Transcription</h3><p>Editable guitar and bass tablature.</p><small>Planned</small></article>
-        </div>
-      </section>
-      <section id="learn-view" class="view" hidden>
-        <div class="intro">
-          <p class="eyebrow">PRACTICE · LISTEN · IMPROVE</p>
-          <h1>Learn the music<br /><span>you love.</span></h1>
-          <p class="subhead">Build skills with focused exercises and, later, turn reviewed song sections into personalized practice.</p>
-        </div>
-        <div class="module-grid learn-grid">
-          <article class="module-card"><span>⌘</span><h3>Chord practice</h3><p>Learn shapes, voicings and smooth transitions.</p><small>Planned</small></article>
-          <article class="module-card"><span>♯</span><h3>Scales & fretboard</h3><p>Connect scale patterns with note locations.</p><small>Planned</small></article>
-          <article class="module-card"><span>耳</span><h3>Ear training</h3><p>Recognize intervals, notes and chord qualities.</p><small>Planned</small></article>
-          <article class="module-card"><span>▤</span><h3>Tab practice</h3><p>Practice reviewed tablatures with loops and tempo control.</p><small>Planned</small></article>
-        </div>
-        <div class="note-panel"><strong>Learning principle</strong><p>Short explanations, audible examples, adjustable pace and constructive feedback. Progress is personal; practice should never feel punitive.</p></div>
-      </section>
-    </main>
-    <footer><span>RdPayne6 Audio Intelligence</span><span>Prototype 0.1 · Local preview only</span></footer>
-  </div>
-`;
-
-const audioInput = document.querySelector("#audio-file");
-const audioPanel = document.querySelector("#audio-panel");
-const audioPlayer = document.querySelector("#audio-player");
-
-function clearAudio() {
-  audioPlayer.pause();
-  audioPlayer.removeAttribute("src");
-  audioPlayer.load();
-  if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
-  state.objectUrl = null;
-  state.file = null;
-  audioPanel.hidden = true;
-  audioInput.value = "";
-}
-
-audioInput.addEventListener("change", () => {
-  const file = audioInput.files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith("audio/") && !/\.(wav|mp3|m4a|aac|ogg|flac)$/i.test(file.name)) {
-    alert("Please choose a supported audio file.");
-    audioInput.value = "";
-    return;
-  }
-  clearAudio();
-  state.file = file;
-  state.objectUrl = URL.createObjectURL(file);
-  audioPlayer.src = state.objectUrl;
-  document.querySelector("#file-name").textContent = file.name;
-  document.querySelector("#file-size").textContent = (file.size / 1024 / 1024).toFixed(2) + " MB · Local preview";
-  audioPanel.hidden = false;
-});
-
-document.querySelector("#remove-audio").addEventListener("click", clearAudio);
-
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    state.view = tab.dataset.view;
-    document.querySelectorAll(".tab").forEach((item) => item.classList.toggle("active", item === tab));
-    document.querySelectorAll(".view").forEach((view) => view.hidden = view.id !== (state.view + "-view"));
-  });
-});
-
-window.addEventListener("beforeunload", () => {
-  if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
-});
+const app=document.querySelector("#app");
+app.innerHTML='<div class="shell"><header class="topbar"><a class="brand"><span class="brand-mark">AI</span><span><strong>Audio Intelligence</strong><small>RdPayne6 · MUSICtools</small></span></a><span class="status"><i></i> Local processing</span></header><nav class="tabs"><button class="tab active" data-view="studio">Studio</button><button class="tab" data-view="learn">Learn</button></nav><main><section id="studio-view"><div class="intro"><p class="eyebrow">MUSIC RECONSTRUCTION WORKSPACE</p><h1>Reverse-engineer<br><span>your sound.</span></h1><p class="subhead">Import a song, inspect its waveform and prepare a synchronized multitrack reconstruction project. Your audio stays on this device.</p></div><section class="panel import-panel"><div class="panel-icon">♫</div><div class="panel-copy"><h2>Import a song</h2><p>Choose an audio file to preview it locally and prepare its reconstruction session.</p></div><label class="primary-button" for="audio-file">Choose audio</label><input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac"><p class="fineprint">Local preview · No upload · Browser-supported audio formats</p></section><section class="panel player-panel" id="workspace" hidden><div class="track-header"><div class="file-row"><span class="file-badge">♫</span><div class="file-info"><strong id="file-name">Audio file</strong><small id="file-meta">Loading…</small></div></div><button class="text-button" id="remove-audio">Remove</button></div><div class="wave-wrap"><div class="wave-label"><span>WAVEFORM · ORIGINAL MIX</span><span id="wave-state">Decoding…</span></div><canvas id="waveform" aria-label="Audio waveform. Tap to seek."></canvas><div class="time-row"><span id="current-time">00:00</span><span id="duration">00:00</span></div></div><div class="transport"><button class="transport-button" id="play-button">▶</button><button class="transport-button secondary" id="stop-button">■</button><div class="transport-progress"><input id="seek" type="range" min="0" max="1000" value="0"></div><label class="speed-control">Speed <select id="playback-rate"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div><div class="project-actions"><div><strong id="project-title">Untitled reconstruction</strong><small>Local synchronized session · Exportable project structure</small></div><button class="outline-button" id="export-project">Export project JSON</button></div><div class="section-heading"><div><p class="eyebrow">MULTITRACK SESSION</p><h2>Source channels</h2></div><span class="coming">Separation-ready</span></div><div class="channel-list" id="channel-list"></div><p class="disclaimer"><strong>Honest status:</strong> only the original mix is loaded. The other lanes are prepared destinations for future separation engines; they do not contain extracted audio yet.</p></section><div class="section-heading"><div><p class="eyebrow">NEXT ANALYSIS STAGES</p><h2>Reconstruction modules</h2></div><span class="coming">In development</span></div><div class="module-grid"><article class="module-card"><span>♬</span><h3>Harmony & tempo</h3><p>Key, chords, BPM, meter and sections.</p><small>Next stage</small></article><article class="module-card"><span>⌁</span><h3>Pitch & notes</h3><p>Melody, note events and confidence review.</p><small>Planned</small></article><article class="module-card"><span>▤</span><h3>Source separation</h3><p>Vocals, drums, bass, guitars and other sources.</p><small>Planned</small></article><article class="module-card"><span>♯</span><h3>MIDI & tablature</h3><p>Editable MIDI, scores and instrument tabs.</p><small>Planned</small></article></div></section><section id="learn-view" hidden><div class="intro"><p class="eyebrow">PRACTICE · LISTEN · IMPROVE</p><h1>Learn the music<br><span>you love.</span></h1><p class="subhead">Reviewed song material will become guided exercises for chords, scales, intervals and instruments.</p></div><div class="module-grid"><article class="module-card"><span>⌘</span><h3>Chord practice</h3><p>Shapes, voicings and transitions.</p><small>Planned</small></article><article class="module-card"><span>♯</span><h3>Scales & fretboard</h3><p>Connect scales with note locations.</p><small>Planned</small></article><article class="module-card"><span>耳</span><h3>Ear training</h3><p>Recognize intervals and chords.</p><small>Planned</small></article><article class="module-card"><span>▤</span><h3>Tab practice</h3><p>Practice reviewed tablatures.</p><small>Planned</small></article></div></section></main><footer><span>RdPayne6 Audio Intelligence</span><span>Prototype 0.2 · Local audio workspace</span></footer></div>';
+const $=s=>document.querySelector(s), input=$("#audio-file"), workspace=$("#workspace"), canvas=$("#waveform");
+const audio=new Audio(); audio.preload="metadata";
+const defs=[["original","Original mix","Stereo reference"],["vocals","Vocals","Voice and backing vocals"],["drums","Drums","Percussion and drum kit"],["bass","Bass","Bass instrument and low-end line"],["guitars","Guitars","Rhythm, lead and other guitars"],["keys","Keys","Piano, keyboards and organs"],["synthetic","Synths & sound design","Virtual, synthetic or unknown sources"]];
+let file=null,url=null,buffer=null,peaks=[],duration=0,raf=0;
+function time(s){if(!Number.isFinite(s))return"00:00";return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function draw(){if(!peaks.length||!canvas)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),c=canvas.getContext("2d");canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);c.setTransform(d,0,0,d,0,0);const mid=r.height/2,played=duration?audio.currentTime/duration:0;c.clearRect(0,0,r.width,r.height);c.strokeStyle="#34313f";c.beginPath();c.moveTo(0,mid);c.lineTo(r.width,mid);c.stroke();const step=r.width/peaks.length;peaks.forEach((v,i)=>{const h=Math.max(1.5,v*r.height*.43);c.fillStyle=i/peaks.length<played?"#b7a0ff":"#71677f";c.fillRect(i*step,mid-h,Math.max(1,step*.72),h*2)})}
+function renderTracks(){$("#channel-list").innerHTML=defs.map((d,i)=>'<div class="channel-row '+(i?'pending-channel':'source-channel')+'" data-id="'+d[0]+'"><div class="channel-icon">'+(i?'＋':'♫')+'</div><div class="channel-copy"><strong>'+d[1]+'</strong><small>'+d[2]+'</small></div><span class="channel-state">'+(i?'AWAITING SEPARATION':'SOURCE LOADED')+'</span><button class="channel-toggle" '+(i?'disabled':'')+'>'+(i?'—':'ON')+'</button></div>').join("");const b=document.querySelector('[data-id="original"] .channel-toggle');b.onclick=()=>{audio.muted=!audio.muted;b.textContent=audio.muted?'OFF':'ON';b.classList.toggle("is-off",audio.muted)}}
+function stop(){audio.pause();cancelAnimationFrame(raf);$("#play-button").textContent="▶"}
+function tick(){ $("#current-time").textContent=time(audio.currentTime);if(duration)$("#seek").value=Math.round(audio.currentTime/duration*1000);draw();if(!audio.paused)raf=requestAnimationFrame(tick)}
+async function load(f){clear();file=f;url=URL.createObjectURL(f);audio.src=url;audio.load();workspace.hidden=false;$("#file-name").textContent=f.name;$("#file-meta").textContent=(f.size/1048576).toFixed(2)+" MB · Preparing waveform";$("#project-title").textContent=f.name.replace(/\.[^.]+$/,"");$("#wave-state").textContent="Analyzing locally…";renderTracks();try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio API unavailable");const ac=new AC();try{buffer=await ac.decodeAudioData(await f.arrayBuffer())}finally{await ac.close()}duration=buffer.duration;const data=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));const block=Math.max(1,Math.floor(buffer.length/1800));peaks=[];for(let p=0;p<buffer.length;p+=block){let max=0;for(const ch of data)for(let j=p;j<Math.min(p+block,buffer.length);j+=4)max=Math.max(max,Math.abs(ch[j]));peaks.push(max)}$("#file-meta").textContent=time(duration)+" · "+buffer.sampleRate+" Hz · "+buffer.numberOfChannels+" channel(s)";$("#duration").textContent=time(duration);$("#wave-state").textContent="Waveform ready";draw()}catch(e){$("#wave-state").textContent="Waveform unavailable";$("#file-meta").textContent="Playback may still work · "+e.message}}
+function clear(){stop();audio.removeAttribute("src");audio.load();if(url)URL.revokeObjectURL(url);file=null;url=null;buffer=null;peaks=[];duration=0;workspace.hidden=true;input.value="";$("#current-time").textContent="00:00";$("#duration").textContent="00:00";$("#seek").value=0}
+input.addEventListener("change",()=>{const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith("audio/")&&!/\.(wav|mp3|m4a|aac|ogg|flac|aiff?)$/i.test(f.name)){alert("Selecciona un archivo de audio compatible.");input.value="";return}load(f)});
+$("#remove-audio").onclick=clear;
+$("#play-button").onclick=()=>{if(!file)return;if(audio.paused)audio.play().then(()=>{ $("#play-button").textContent="Ⅱ";tick()}).catch(()=>{$("#wave-state").textContent="Playback could not start"});else stop()};
+$("#stop-button").onclick=()=>{stop();audio.currentTime=0;tick()};
+$("#seek").oninput=e=>{if(duration){audio.currentTime=Number(e.target.value)/1000*duration;tick()}};
+$("#playback-rate").onchange=e=>audio.playbackRate=Number(e.target.value);
+canvas.addEventListener("click",e=>{if(!duration)return;const r=canvas.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*duration;tick()});
+audio.addEventListener("timeupdate",()=>{ $("#current-time").textContent=time(audio.currentTime);if(duration)$("#seek").value=Math.round(audio.currentTime/duration*1000)});
+audio.addEventListener("ended",stop);audio.addEventListener("error",()=>{$("#wave-state").textContent="Format may not be supported by this browser"});
+$("#export-project").onclick=()=>{if(!file)return;const project={format:"rdpayne6-audio-intelligence-project",formatVersion:1,createdAt:new Date().toISOString(),source:{fileName:file.name,fileSize:file.size,mimeType:file.type||"unknown",durationSeconds:duration,sampleRate:buffer?.sampleRate??null,channelCount:buffer?.numberOfChannels??null},processing:{mode:"audio-reconstruction",status:"source-imported",uploadConsent:false},timeline:{durationSeconds:duration},tracks:defs.map((d,i)=>({id:d[0],name:d[1],description:d[2],status:i?"awaiting-separation":"source-loaded",media:null,events:[],muted:false,solo:false,gain:1})),analysis:{tempo:null,key:null,meter:null,chords:[],sections:[],notes:[],reviewStatus:"not-analyzed"},exports:{midi:"not-generated",musicXml:"not-generated",tablature:"not-generated"}};const blob=new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=file.name.replace(/\.[^.]+$/,"")+".rdai-project.json";a.click();URL.revokeObjectURL(u)};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));$("#studio-view").hidden=t.dataset.view!=="studio";$("#learn-view").hidden=t.dataset.view!=="learn"});
+window.addEventListener("resize",draw);window.addEventListener("beforeunload",()=>{stop();if(url)URL.revokeObjectURL(url)});
