@@ -35,13 +35,14 @@ AI-generated music is first-class input. Synthetic, virtual, hybrid, and unknown
 Maximum accuracy is a measured, task-specific engineering target—not a guarantee of perfect recovery from every mix. Distinguish source-verified results from inferred estimates, preserve alternatives, expose uncertain regions, and never fabricate notes or instrument identities. See [Accuracy and Validation](docs/ACCURACY-AND-VALIDATION.md).
 
 ## Status
-Prototype 0.2 now supports local audio import, browser playback, waveform rendering, seeking, playback-speed control, a separation-ready source-channel layout, and export of a project-structure JSON manifest. The manifest does not embed audio or extracted stems. Actual source separation, advanced transcription, MIDI/score/tab generation, and production project serialization are not yet implemented.
+Prototype 0.2 supports local audio import, browser playback, waveform rendering, seeking, playback-speed control, a separation-ready source-channel layout, and export of a project-structure JSON manifest. The manifest does not embed audio or extracted stems. Actual source separation, advanced transcription, MIDI/score/tab generation, and production project serialization are not yet implemented.
 
 ## Documentation
+- [Functional product specification](docs/FUNCTIONAL-SPECIFICATION.md) — official product baseline and definition of Done.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Product brief](docs/PRODUCT-BRIEF.md)
 - [Full-song reconstruction engine](docs/RECONSTRUCTION-ENGINE.md)
-- [Accuracy and validation](docs/ACCURACY-AND-VALIDATION.md)
+- [Accuracy and Validation](docs/ACCURACY-AND-VALIDATION.md)
 - [Editable project format](docs/PROJECT-FORMAT.md)
 - [Learn mode](docs/LEARN-MODE.md)
 - [Roadmap](docs/ROADMAP.md)
