@@ -39,6 +39,7 @@ Prototype 0.2 supports local audio import, browser playback, waveform rendering,
 
 ## Documentation
 - [Functional product specification](docs/FUNCTIONAL-SPECIFICATION.md) — official product baseline and definition of Done.
+- [RdPayne6 Music AI strategy](docs/MUSIC-AI-STRATEGY.md) — long-term plan for proprietary music-specialized intelligence.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Product brief](docs/PRODUCT-BRIEF.md)
 - [Full-song reconstruction engine](docs/RECONSTRUCTION-ENGINE.md)
