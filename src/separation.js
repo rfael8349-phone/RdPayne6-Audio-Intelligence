@@ -22,7 +22,7 @@ export function initSeparationUI({ getFile }) {
         <div><p class="eyebrow">MOTOR DE IA · PROCESAMIENTO REAL</p><h2>Separar en stems</h2></div>
         <span class="separation-badge" id="separation-engine-status">Sin conectar</span>
       </div>
-      <p class="separation-description">Demucs analiza la mezcla y genera archivos de audio independientes. El procesamiento se realiza en un servidor externo; el audio solo se envía cuando tú lo autorizas.</p>
+      <p class="separation-description">Demucs HTDemucs 6-source analiza la mezcla y genera hasta seis archivos de audio independientes. El procesamiento se realiza en un servidor externo; el audio solo se envía cuando tú lo autorizas.</p>
       <details class="engine-settings" open>
         <summary>Conexión segura al motor</summary>
         <label class="engine-field">Dirección del servidor
@@ -49,7 +49,7 @@ export function initSeparationUI({ getFile }) {
         <p class="separation-note">Son estimaciones de separación: puede haber filtraciones entre pistas. “Otros” agrupa sonidos que el modelo no asigna a una pista concreta.</p>
         <div id="separation-stem-list"></div>
       </div>
-      <p class="separation-warning">Motor seleccionado: Demucs HTDemucs. Primera versión: voz, batería, bajo, guitarra, piano y otros. No garantiza recuperar exactamente las pistas originales de una mezcla final.</p>
+      <p class="separation-warning">Motor seleccionado: Demucs HTDemucs 6-source. Fuentes previstas: voz, batería, bajo, guitarra, piano y otros. No garantiza recuperar exactamente las pistas originales de una mezcla final.</p>
     </section>
   `);
 
