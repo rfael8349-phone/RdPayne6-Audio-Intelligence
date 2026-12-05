@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: rdpayne6-audio-intelligence-engine
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: AUDIO_INTELLIGENCE_ACCESS_CODE
+        sync: false
+      - key: SESSION_SIGNING_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://rfael8349-phone.github.io
