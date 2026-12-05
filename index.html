@@ -4,11 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#101116" />
-    <meta name="description" content="RdPayne6 Audio Intelligence — analiza, transcribe y aprende música." />
+    <meta name="description" content="RdPayne6 Audio Intelligence — reconstrucción, análisis y aprendizaje musical." />
+    <meta name="color-scheme" content="dark" />
     <title>Audio Intelligence · RdPayne6</title>
+    <style>
+      html,body{margin:0;min-height:100%;background:#101116;color:#f4f4f7;font-family:system-ui,-apple-system,sans-serif}
+      #boot-status{min-height:100svh;display:grid;place-content:center;padding:24px;text-align:center;box-sizing:border-box}
+      #boot-status p{color:#aaa6b5;max-width:34rem;line-height:1.6}
+      #boot-status strong{color:#b7a0ff}
+      #boot-error{display:none;margin:18px auto 0;padding:14px;border:1px solid #76515a;border-radius:12px;color:#ffd9df;max-width:34rem;overflow-wrap:anywhere}
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main id="boot-status">
+        <strong>RdPayne6 Audio Intelligence</strong>
+        <p>Iniciando el estudio de audio… Si esta pantalla no cambia, la aplicación no ha podido cargar sus archivos.</p>
+        <div id="boot-error" role="alert"></div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        function showBootError(message) {
+          var panel = document.getElementById("boot-error");
+          if (!panel) return;
+          panel.style.display = "block";
+          panel.textContent = "No se pudo iniciar la aplicación. " + message + " Comprueba la conexión y vuelve a cargar la página.";
+        }
+        window.addEventListener("error", function (event) {
+          if (event && event.target && event.target !== window) {
+            showBootError("No se pudo cargar un recurso (" + (event.target.src || event.target.href || "archivo") + ").");
+          } else {
+            showBootError(event && event.message ? event.message : "Error de JavaScript.");
+          }
+        }, true);
+        window.addEventListener("unhandledrejection", function (event) {
+          showBootError(event && event.reason && event.reason.message ? event.reason.message : "Error al iniciar un módulo.");
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
