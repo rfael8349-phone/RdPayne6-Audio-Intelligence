@@ -140,7 +140,7 @@ export function initSeparationUI({ getFile }) {
     results.hidden = true;
     updateStartButton();
     startButton.textContent = "Separación en curso…";
-    setProgress("Subiendo audio autorizado", "El archivo se envía al servidor seguro y después al modelo Demucs.", 5);
+    setProgress("Subiendo audio autorizado", "El archivo se envía al servidor seguro y después al modelo Demucs.");
     try {
       const form = new FormData();
       form.append("audio", file, file.name);
@@ -153,8 +153,7 @@ export function initSeparationUI({ getFile }) {
         result = await request("/api/separations/" + encodeURIComponent(job.id));
         if (result.status === "succeeded" || result.status === "successful") break;
         if (["failed", "canceled", "aborted"].includes(result.status)) throw new Error(result.error || "El motor no pudo completar la separación.");
-        const percent = Math.min(92, 10 + Math.round(attempts / 360 * 82));
-        setProgress("Separando fuentes", "Demucs está procesando la mezcla. El tiempo depende de su duración y carga del servicio.", percent);
+        setProgress("Separando fuentes", "Demucs está procesando la mezcla. El indicador no representa un porcentaje real; el tiempo depende de la duración y carga del servicio.");
       }
       if (cancelRequested) throw new Error("Seguimiento cancelado. La tarea remota puede continuar y generar coste.");
       if (!result || !["succeeded", "successful"].includes(result.status)) throw new Error("El procesamiento está tardando demasiado. Puedes volver a consultar el estado más adelante.");
