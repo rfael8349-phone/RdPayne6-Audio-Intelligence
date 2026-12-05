@@ -7,9 +7,14 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "check:build": "node .github/scripts/check-build.mjs"
+    "check:build": "node .github/scripts/check-build.mjs",
+    "deploy:worker": "wrangler deploy"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "replicate": "^1.0.0"
   }
 }
