@@ -107,7 +107,7 @@ async function handle(request, env) {
       const replicate = new Replicate({ auth: env.REPLICATE_API_TOKEN });
       const prediction = await replicate.predictions.create({
         version: MODEL_VERSION,
-        input: { audio: file, model_name: "htdemucs", output_format: "wav", shifts: 2, overlap: 0.25, clip_mode: "rescale" }
+        input: { audio: file, model_name: "htdemucs_6s", output_format: "wav", shifts: 2, overlap: 0.25, clip_mode: "rescale" }
       });
       return json({
         id: prediction.id, status: prediction.status,
