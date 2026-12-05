@@ -101,7 +101,7 @@ app.post("/api/separations", requireSession, upload.single("audio"), async (req,
   if (!req.file) return res.status(400).json({ error: "No se recibió ningún archivo de audio." });
   try {
     const prediction = await replicate.predictions.create({
-      model: "cjwbw/demucs",
+      version: "25a173108cff36ef9f80f854c162d01df9e6528be175794b81158fa03836d953",
       input: {
         audio: req.file.buffer,
         model_name: "htdemucs",
