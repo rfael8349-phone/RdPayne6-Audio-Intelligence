@@ -26,7 +26,7 @@ export function initSeparationUI({ getFile }) {
       <details class="engine-settings" open>
         <summary>Conexión segura al motor</summary>
         <label class="engine-field">Dirección del servidor
-          <input id="separation-api-url" type="url" inputmode="url" placeholder="https://tu-motor.onrender.com" autocomplete="url">
+          <input id="separation-api-url" type="url" inputmode="url" placeholder="https://rdpayne6-audio-intelligence-api.tu-subdominio.workers.dev" autocomplete="url">
         </label>
         <label class="engine-field">Código privado de acceso
           <input id="separation-access-code" type="password" placeholder="Código configurado en el servidor" autocomplete="current-password">
