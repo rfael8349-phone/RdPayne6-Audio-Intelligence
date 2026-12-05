@@ -1,4 +1,5 @@
 import "./style.css";
+import { initSeparationUI } from "./separation.js";
 
 const app = document.querySelector("#app");
 app.innerHTML = `
@@ -95,3 +96,6 @@ audio.addEventListener("ended",()=>{$("#play-button").textContent="▶";cancelAn
 audio.addEventListener("error",()=>{$("#wave-state").textContent="Formato no compatible con este navegador"});
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));$("#studio-view").hidden=t.dataset.view!=="studio";$("#learn-view").hidden=t.dataset.view!=="learn"});
 window.addEventListener("resize",draw);window.addEventListener("beforeunload",()=>{pause();if(url)URL.revokeObjectURL(url)});
+
+
+initSeparationUI({ getFile: () => file });
