@@ -28,6 +28,8 @@ jobs:
         run: npm install
       - name: Build Vite app
         run: npm run build
+      - name: Verify published asset paths
+        run: npm run check:build
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
