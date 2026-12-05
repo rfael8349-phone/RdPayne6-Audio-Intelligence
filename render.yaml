@@ -3,7 +3,7 @@ services:
     name: rdpayne6-audio-intelligence-engine
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: .
+    dockerContext: ./backend
     healthCheckPath: /health
     envVars:
       - key: REPLICATE_API_TOKEN
