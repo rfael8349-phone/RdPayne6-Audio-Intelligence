@@ -43,6 +43,15 @@
         });
       })();
     </script>
-    <script type="module" src="/src/main.js"></script>
+    <script>
+      // If the GitHub Pages account root is opened, send visitors to this project.
+      (function () {
+        var projectPath = "/RdPayne6-Audio-Intelligence/";
+        if (window.location.pathname === "/" || window.location.pathname === "") {
+          window.location.replace(projectPath + "?from=root");
+        }
+      })();
+    </script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
