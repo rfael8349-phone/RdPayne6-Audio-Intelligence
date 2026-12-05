@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-The web client now includes a real separation workflow and the repository includes a separate Node.js API service. The service uses Replicate's Demucs model, cjwbw/demucs, with htdemucs and requests WAV output.
+The web client now includes a real separation workflow and the repository includes a separate Node.js API service. The service uses Replicate's Demucs model, cjwbw/demucs, with htdemucs_6s (the six-source variant, including guitar and piano) and requests WAV output.
 
 The model currently exposes these outputs:
 - vocals
