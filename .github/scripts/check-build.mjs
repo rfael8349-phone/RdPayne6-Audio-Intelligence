@@ -16,6 +16,7 @@ if (!js) fail("No compiled JavaScript entry was found.");
 if (!css) fail("No compiled stylesheet was found.");
 if (!js[1].startsWith(base) || !css[1].startsWith(base)) fail("Asset paths do not include the GitHub Pages base path.");
 for (const asset of [js[1], css[1]]) {
-  if (!existsSync(join(dist, asset.replace(/^\//, "")))) fail("Missing built asset: " + asset);
+  const relativePath = asset.slice(base.length);
+  if (!existsSync(join(dist, relativePath))) fail("Missing built asset: " + asset);
 }
 console.log("Production output verified: HTML, JavaScript, CSS and GitHub Pages asset paths are present.");
