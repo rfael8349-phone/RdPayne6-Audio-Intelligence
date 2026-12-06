@@ -103,5 +103,6 @@ initSeparationUI({ getFile: () => file });
 initMusicAnalysis({
   getBuffer: () => buffer,
   getRange: () => ({ start: markerA, end: markerB }),
+  getScope: () => $("#analysis-scope").value,
   onResults: result => { analysisResult = result; }
 });
