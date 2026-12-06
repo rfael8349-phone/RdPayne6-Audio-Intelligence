@@ -2,6 +2,7 @@ import "./style.css";
 import { initSeparationUI } from "./separation.js";
 import { initMusicAnalysis } from "./music-analysis.js";
 import { initRhythmStructure } from "./rhythm-structure.js";
+import { initRhythmVisualizer } from "./rhythm-visualizer.js";
 
 const app = document.querySelector("#app");
 app.innerHTML = `
@@ -114,3 +115,5 @@ initRhythmStructure({
   getScope: () => $("#analysis-scope").value,
   onResults: result => { rhythmResult = result; }
 });
+
+initRhythmVisualizer({ getAudio: () => audio, getResults: () => rhythmResult });
