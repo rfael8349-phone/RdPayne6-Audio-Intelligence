@@ -1,5 +1,6 @@
 import "./style.css";
 import { initSeparationUI } from "./separation.js";
+import { initMusicAnalysis } from "./music-analysis.js";
 
 const app = document.querySelector("#app");
 app.innerHTML = `
@@ -99,3 +100,7 @@ window.addEventListener("resize",draw);window.addEventListener("beforeunload",()
 
 
 initSeparationUI({ getFile: () => file });
+initMusicAnalysis({
+  getBuffer: () => buffer,
+  getRange: () => ({ start: markerA, end: markerB })
+});
