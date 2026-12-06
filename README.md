@@ -47,3 +47,8 @@ Prototype 0.5 adds an initial local Music Intelligence analyzer for BPM, key hyp
 - [Editable project format](docs/PROJECT-FORMAT.md)
 - [Learn mode](docs/LEARN-MODE.md)
 - [Roadmap](docs/ROADMAP.md)
+
+
+## Rhythm and structure analysis
+
+The local browser engine now has an experimental first pass for beat timestamps, global BPM, meter hypotheses (2/4, 3/4, 4/4, 6/8), overlapping tempo-map estimates, and candidate section boundaries based on energy/brightness changes. Results can be exported as JSON and included in the editable project manifest. It does not yet reliably identify verse, chorus or bridge, and all beat/meter/section results require review. See [RHYTHM-AND-STRUCTURE](docs/RHYTHM-AND-STRUCTURE.md).
