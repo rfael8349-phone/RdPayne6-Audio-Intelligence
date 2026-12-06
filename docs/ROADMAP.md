@@ -17,7 +17,7 @@ Status legend: **Planned** = not implemented; **Foundation** = structure exists 
 - [ ] Playback, seek, loop, waveform, and timeline.
 - [ ] Local project save/restore.
 - [x] Initial local BPM, key hypotheses, and timestamped triad chord candidates with JSON export.
-- [ ] Meter, tempo map, advanced chord recognition, and section markers.
+- [x] Initial beat grid, tempo-map estimates, meter hypotheses, and candidate structural sections (experimental DSP baseline; requires validation).\n- [ ] Downbeat/bar numbering, swing/subdivision detection, advanced chord recognition, and reliable verse/chorus/bridge classification.
 - [ ] Manual correction, provenance, and review states.
 
 ## Phase 2 — Reconstruction and source separation
