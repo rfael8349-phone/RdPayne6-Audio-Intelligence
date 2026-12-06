@@ -27,18 +27,18 @@ function fft(real, imag) {
   }
 }
 
-function monoSample(buffer, index) {
+function monoSample(channels, index) {
   let sum=0;
-  for(let c=0;c<buffer.numberOfChannels;c++) sum+=buffer.getChannelData(c)[index]||0;
-  return sum/buffer.numberOfChannels;
+  for(let c=0;c<channels.length;c++) sum+=channels[c][index]||0;
+  return sum/channels.length;
 }
 
-function chromaAt(buffer, start, size) {
+function chromaAt(buffer, channels, start, size) {
   const real=new Float64Array(size), imag=new Float64Array(size);
   const end=Math.min(buffer.length,start+size), count=end-start;
   if(count<size*0.75) return new Array(12).fill(0);
   for(let i=0;i<size;i++){
-    const sample=i<count?monoSample(buffer,start+i):0;
+    const sample=i<count?monoSample(channels,start+i):0;
     const window=0.5-0.5*Math.cos(2*Math.PI*i/(size-1));
     real[i]=sample*window;
   }
@@ -77,13 +77,13 @@ function estimateKey(chroma){
   return {name:NOTE_NAMES[best.root]+" "+(best.mode==="major"?"mayor":"menor"),score:best.score,margin};
 }
 
-function estimateTempo(buffer,startSeconds,endSeconds){
+function estimateTempo(buffer,channels,startSeconds,endSeconds){
   const rate=buffer.sampleRate,chunk=Math.max(1,Math.floor(rate*0.01));
   const start=Math.max(0,Math.floor(startSeconds*rate)),end=Math.min(buffer.length,Math.floor(endSeconds*rate));
   const envelope=[];
   for(let p=start;p<end;p+=chunk){
     let energy=0,n=0;
-    for(let i=p;i<Math.min(p+chunk,end);i++){const v=monoSample(buffer,i);energy+=v*v;n++;}
+    for(let i=p;i<Math.min(p+chunk,end);i++){const v=monoSample(channels,i);energy+=v*v;n++;}
     envelope.push(Math.sqrt(energy/(n||1)));
   }
   const onset=envelope.map((v,i)=>Math.max(0,v-(envelope[i-1]||0)));
@@ -116,12 +116,13 @@ function chordFor(chroma){
 }
 
 function analyze(buffer,range){
+  const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
   const start=Math.max(0,range?.start??0),end=Math.min(buffer.duration,range?.end??buffer.duration);
   if(end-start<2) throw new Error("Selecciona al menos dos segundos de audio.");
   const size=4096,hop=Math.max(1024,Math.floor(buffer.sampleRate*0.5));
   const global=new Array(12).fill(0),frames=[];
   for(let p=Math.floor(start*buffer.sampleRate);p+size<=end*buffer.sampleRate;p+=hop){
-    const chroma=chromaAt(buffer,p,size);
+    const chroma=chromaAt(buffer,channels,p,size);
     chroma.forEach((v,i)=>global[i]+=v);
     frames.push({time:p/buffer.sampleRate,chroma});
   }
@@ -135,11 +136,11 @@ function analyze(buffer,range){
     const chord=chordFor(avg);
     chords.push({time:subset[0].time,name:chord.name,score:chord.score,margin:chord.margin});
   }
-  const tempo=estimateTempo(buffer,start,end);
+  const tempo=estimateTempo(buffer,channels,start,end);
   return {start,end,key,tempo,chords,frames:frames.length,engine:"RdPayne6 Local Spectral Analyzer 0.1"};
 }
 
-export function initMusicAnalysis({getBuffer,getRange,onResults}){
+export function initMusicAnalysis({getBuffer,getRange,getScope,onResults}){
   const workspace=document.querySelector("#workspace");
   if(!workspace||document.querySelector("#music-intelligence"))return;
   const anchor=document.querySelector("#real-separation")||workspace.querySelector(".disclaimer");
@@ -165,7 +166,8 @@ export function initMusicAnalysis({getBuffer,getRange,onResults}){
     const buffer=getBuffer();
     if(!buffer){$("#music-analysis-status").textContent="Primero importa una canción compatible.";return;}
     const range=getRange?.()||{};
-    const useRange=range.start!==null&&range.end!==null&&range.end>range.start;
+    const fullSong=getScope?.()==="full";
+    const useRange=!fullSong&&Number.isFinite(range.start)&&Number.isFinite(range.end)&&range.end>range.start;
     const scope=useRange?{start:range.start,end:range.end}:{start:0,end:buffer.duration};
     const button=$("#run-music-analysis");
     button.disabled=true;button.textContent="Analizando localmente…";
