@@ -16,7 +16,7 @@ Status legend: **Planned** = not implemented; **Foundation** = structure exists 
 - [ ] Audio file import with validation and metadata inspection.
 - [ ] Playback, seek, loop, waveform, and timeline.
 - [ ] Local project save/restore.
-- [ ] Tempo, meter, key, chord candidates, and section markers.
+- [x] Initial local BPM, key hypotheses, and timestamped triad chord candidates with JSON export.\n- [ ] Meter, tempo map, advanced chord recognition, and section markers.
 - [ ] Manual correction, provenance, and review states.
 
 ## Phase 2 — Reconstruction and source separation
