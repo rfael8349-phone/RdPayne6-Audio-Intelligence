@@ -113,4 +113,4 @@ initRhythmStructure({
   getRange: () => ({ start: markerA, end: markerB }),
   getScope: () => $("#analysis-scope").value,
   onResults: result => { rhythmResult = result; }
-});\n
+});
