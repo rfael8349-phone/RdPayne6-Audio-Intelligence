@@ -107,4 +107,10 @@ initMusicAnalysis({
   getScope: () => $("#analysis-scope").value,
   onResults: result => { analysisResult = result; }
 });
-\ninitRhythmStructure({\n  getBuffer: () => buffer,\n  getRange: () => ({ start: markerA, end: markerB }),\n  getScope: () => $("#analysis-scope").value,\n  onResults: result => { rhythmResult = result; }\n});\n
+
+initRhythmStructure({
+  getBuffer: () => buffer,
+  getRange: () => ({ start: markerA, end: markerB }),
+  getScope: () => $("#analysis-scope").value,
+  onResults: result => { rhythmResult = result; }
+});\n
