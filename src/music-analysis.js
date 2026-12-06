@@ -139,7 +139,7 @@ function analyze(buffer,range){
   return {start,end,key,tempo,chords,frames:frames.length,engine:"RdPayne6 Local Spectral Analyzer 0.1"};
 }
 
-export function initMusicAnalysis({getBuffer,getRange}){
+export function initMusicAnalysis({getBuffer,getRange,onResults}){
   const workspace=document.querySelector("#workspace");
   if(!workspace||document.querySelector("#music-intelligence"))return;
   const anchor=document.querySelector("#real-separation")||workspace.querySelector(".disclaimer");
@@ -173,6 +173,7 @@ export function initMusicAnalysis({getBuffer,getRange}){
     try{
       await new Promise(resolve=>setTimeout(resolve,30));
       latest=analyze(buffer,scope);
+      onResults?.(latest);
       $("#analysis-bpm").textContent=latest.tempo?latest.tempo.bpm:"No estimado";
       $("#analysis-key").textContent=latest.key.name;
       $("#analysis-key-confidence").textContent="Indicador interno "+latest.key.score.toFixed(2)+" · no calibrado";
